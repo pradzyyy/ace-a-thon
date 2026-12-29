@@ -747,7 +747,7 @@ addEventListener('scroll',overlay,{passive:true});addEventListener('resize',over
 const armA=document.querySelector('.arm.adam'),armG=document.querySelector('.arm.god');
 function placeArms(kx,ky,kh,p,ent,t){
  const W=innerWidth,H=gl.clientHeight||innerHeight,narrow=W<H,a=(narrow?-26:-5)*Math.PI/180;
- const away=ss(.02,.1,p)*(1-ss(.88,.95,p)),gap=kh*(narrow?.75:1)+(narrow?6:18)+(away+(1-ent))*Math.max(W,H)*.9;
+ const away=ss(.02,.1,p)*(1-ss(.88,.95,p)),gap=kh*(narrow?1.15:1)+(narrow?26:18)+(away+(1-ent))*Math.max(W,H)*.9;
  const bob=Math.sin(t*1.1)*4,ca=Math.cos(a),sa=Math.sin(a),deg=a*180/Math.PI;
  const put=(el,fx,fy,dx,dy,b,wob)=>{const w=el.offsetWidth,h=el.offsetHeight;if(!w)return;
   el.style.transform=`translate(${kx+dx*gap-fx*w}px,${ky+dy*gap+b-fy*h}px) rotate(${deg+wob}deg)`};
@@ -865,7 +865,7 @@ if(window.THREE){try{
   if(p>=.43&&p<.57){ts=.001}
   if(p>=.57&&p<.72){ty=narrow?-2:-.2;ts=narrow?.8:.95}
   if(p>=.72){tx=0;ty=narrow?L(-2.2,-1.35,ss(.72,.82,p)):L(-.6,.95,ss(.72,.82,p));ts=.55}
-  if(p>=.86){tx=0;ty=L(ty,narrow?1.9:1.45,ss(.86,.95,p));ts=L(.6,.55,ss(.86,.95,p))}
+  if(p>=.86){tx=0;ty=L(ty,narrow?1.25:1.45,ss(.86,.95,p));ts=L(.6,.55,ss(.86,.95,p))}
   if(!isFinite(kx)||!isFinite(ky)||!isFinite(ks)){kx=tx;ky=ty;ks=ts}const dt=now-(loop._l||now);loop._l=now;const kf=dt>250?1:.08;kx=L(kx,tx,kf);ky=L(ky,ty+Math.sin(t*1.2)*.07,kf);ks=L(ks,ts,dt>250?1:.1);
   KEY.position.set(kx,ky,0);KEY.scale.setScalar(Math.max(.001,ks));
   {const[bx,by,bw]=scr(kx,ky,0,1.62*ks),press=ss(.96,.99,p);
