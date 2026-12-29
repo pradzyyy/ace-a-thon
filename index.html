@@ -839,8 +839,7 @@ if(window.THREE){try{
  const bigEl=mk('img/key-a.webp?v=3','big');
  teamKeys.forEach(g=>{g.visible=false;g.userData.el=mk('img/key-blank.webp?v=3','dim',g.userData.ch===' '?'':g.userData.ch)});
  const ringEl=[...Array(24)].map((_,i)=>mk('img/key-blank.webp?v=3','off',''));
- const spaceEl=mk('img/key-space.webp?v=3','space','');
- const spotEl=document.createElement('div');spotEl.className='spotl';layer.prepend(spotEl);bigEl.style.zIndex=3;
+ const topRow=[...'QWERTYUIOP'].map(c=>mk('img/key-blank.webp?v=3','off',c));
  KEY.visible=false;R.visible=false;
  const VP=new T.Vector3();
  function scr(x,y,z,w){VP.set(x,y,z).project(cam);const W=gl.clientWidth,H=gl.clientHeight,sx=(VP.x+1)/2*W,sy=(1-VP.y)/2*H;VP.set(x+w/2,y,z).project(cam);return [sx,sy,Math.abs((VP.x+1)/2*W-sx)*2]}
@@ -861,7 +860,6 @@ if(window.THREE){try{
   const sparkOn=0;
   spark.position.copy(mid);spark.scale.setScalar((.9+Math.sin(t*4)*.15)*sparkOn+.001);sparkL.position.copy(mid);sparkL.intensity=2.5*sparkOn;
   // key choreography
-  const SX=narrow?0:-1.75,SY=narrow?-2.55:-2.15,SW=narrow?3.5:5.4,SH=SW/4;
   const vhw=Math.tan(20*Math.PI/180)*cam.position.z*cam.aspect,sd=Math.min(vhw*.62,4.6);
   const side=p<.09?0:p<.2?sd:p<.31?-sd:p<.43?sd:p<.57?0:p<.72?sd:0;
   let tx=narrow?0:side,ty=0,ts=1;
@@ -869,7 +867,7 @@ if(window.THREE){try{
   if(narrow&&p>=.09&&p<.43){ty=-2.8;ts=.65}
   if(p>=.43&&p<.57){ts=.001}
   if(p>=.57&&p<.72){ty=narrow?-2:-.2;ts=narrow?.8:.95}
-  if(p>=.72){tx=SX;ty=L(SY+3.4,SY+SH*.22+.42,ss(.745,.81,p));ts=.55}
+  if(p>=.72){tx=0;ty=narrow?-1:.4;ts=.001}
   if(p>=.86){tx=0;ty=L(ty,narrow?1.25:1.45,ss(.86,.95,p));ts=L(.6,.55,ss(.86,.95,p))}
   if(!isFinite(kx)||!isFinite(ky)||!isFinite(ks)){kx=tx;ky=ty;ks=ts}const dt=now-(loop._l||now);loop._l=now;const kf=dt>250?1:.08;kx=L(kx,tx,kf);ky=L(ky,ty+Math.sin(t*1.2)*.07,kf);ks=L(ks,ts,dt>250?1:.1);
   KEY.position.set(kx,ky,0);KEY.scale.setScalar(Math.max(.001,ks));
@@ -897,8 +895,12 @@ if(window.THREE){try{
   R.instanceMatrix.needsUpdate=true;R.instanceColor.needsUpdate=true;
   // podium
   const pr=ss(.72,.8,p)*(1-ss(.86,.9,p));pod.forEach((m,i)=>{const h=m.userData.h*pr+.001;m.scale.set(1,1,h/1.2);m.position.set(m.userData.x,-3.2+h/2,0);m.visible=false;});
-  {const sp=ss(.72,.79,p)*(1-ss(.86,.9,p)),spY=SY-(1-ss(.72,.79,p))*2.6;put(spaceEl,SX,spY,0,SW,400,0,sp>.02?1:0,100);
-   const lit=ss(.765,.81,p)*(1-ss(.86,.89,p));if(lit>.01){const[a,b,wd]=scr(SX,spY,0,SW);spotEl.style.opacity=lit;spotEl.style.width=wd*1.15+'px';spotEl.style.height=Math.max(0,b)+'px';spotEl.style.transform=`translateX(${a-wd*.575}px)`}else spotEl.style.opacity=0}
+  // top row of the keyboard = the top 10: they rise, then each is pressed in turn and stays lit
+  {const vis=ss(.72,.755,p)*(1-ss(.86,.89,p));
+   topRow.forEach((el,i)=>{const r=narrow?Math.floor(i/5):0,c=narrow?i%5:i,n=narrow?5:10,pt=narrow?.66:.68;
+    const rise=ss(.72+i*.003,.75+i*.003,p),t0=.765+i*.0085,press=ss(t0,t0+.004,p)*(1-ss(t0+.006,t0+.011,p)),done=p>t0+.004;
+    const x=(c-(n-1)/2)*pt+(narrow?(r?.16:-.16):0),y=(narrow?-1.55-r*.72:-1.35)-(1-rise)*1.2-press*.09;
+    setCls(el,done?'lit':'off');put(el,x,y,0,narrow?.58:.6,100,0,vis>.02?vis:0)})}
   spot.intensity=pr*3;spot.target=KEY;
   pts.rotation.y=t*.02+p*.8;pts.position.y=p*3;
   cam.position.x=L(cam.position.x,mx*.7,.05);cam.position.y=L(cam.position.y,-my*.45,.05);cam.lookAt(0,0,0);
