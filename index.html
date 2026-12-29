@@ -107,6 +107,7 @@ html{scroll-padding-top:80px}
 .kk.big::after{content:'';position:absolute;left:-75%;right:-75%;bottom:-42%;height:80%;background:radial-gradient(closest-side,rgba(190,155,255,.8),rgba(139,92,246,.45) 38%,rgba(91,33,182,.12) 70%,rgba(91,33,182,0));z-index:-2}
 .kk.big::before{left:12%;right:-48%;bottom:-15%;height:34%;transform:skewX(-40deg);transform-origin:0 0;background:radial-gradient(closest-side,rgba(6,0,16,.97),rgba(6,0,16,.75) 50%,rgba(6,0,16,0));filter:none}
 .kk.big img{filter:drop-shadow(10px 18px 14px rgba(0,0,0,.7))}
+.kk.seat img{filter:brightness(.42) saturate(.7)}
 .kk.space{width:400px}
 .kk.space::after{left:-25%;right:-25%;bottom:-55%;height:110%;background:radial-gradient(closest-side,rgba(205,180,255,.55),rgba(139,92,246,.25) 50%,rgba(139,92,246,0))}
 .spotl{position:absolute;left:0;top:0;height:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,rgba(230,218,255,0),rgba(230,218,255,.07) 30%,rgba(230,218,255,.3));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(8px);mix-blend-mode:screen}
@@ -839,13 +840,13 @@ if(window.THREE){try{
  const bigEl=mk('img/key-a.webp?v=3','big');
  teamKeys.forEach(g=>{g.visible=false;g.userData.el=mk('img/key-blank.webp?v=3','dim',g.userData.ch===' '?'':g.userData.ch)});
  const ringEl=[...Array(24)].map((_,i)=>mk('img/key-blank.webp?v=3','off',''));
- const topRow=[...'QWERTYUIOP'].map(c=>mk('img/key-blank.webp?v=3','off',c));
+ const seats=[...Array(27)].map(()=>mk('img/key-blank.webp?v=3','seat',''));
  KEY.visible=false;R.visible=false;
  const VP=new T.Vector3();
  function scr(x,y,z,w){VP.set(x,y,z).project(cam);const W=gl.clientWidth,H=gl.clientHeight,sx=(VP.x+1)/2*W,sy=(1-VP.y)/2*H;VP.set(x+w/2,y,z).project(cam);return [sx,sy,Math.abs((VP.x+1)/2*W-sx)*2]}
  function put(el,x,y,z,w,base,rot,op,hb=base){if(op<=.01||w<=.0015){if(el._o!==0){el.style.opacity=0;el._o=0}return}const[sx,sy,px]=scr(x,y,z,w),sc=px/base;
   el.style.transform=`translate(${sx-base/2}px,${sy-hb/2}px) rotate(${rot}deg) scale(${sc})`;if(el._o!==op){el.style.opacity=op;el._o=op}}
- const setCls=(el,c)=>{if(el._c!==c){el.classList.remove('dim','lost','off','lit');c&&el.classList.add(c);el._c=c}};
+ const setCls=(el,c)=>{if(el._c!==c){el.classList.remove('dim','lost','off','lit','seat');c&&el.classList.add(c);el._c=c}};
  const L=(a,b,t)=>a+(b-a)*t;
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
  function resize(){const w=gl.clientWidth,h=gl.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.z=w<h?Math.min(16,Math.max(10,7*h/w)):10}
@@ -867,7 +868,7 @@ if(window.THREE){try{
   if(narrow&&p>=.09&&p<.43){ty=-2.8;ts=.65}
   if(p>=.43&&p<.57){ts=.001}
   if(p>=.57&&p<.72){ty=narrow?-2:-.2;ts=narrow?.8:.95}
-  if(p>=.72){tx=0;ty=narrow?-1:.4;ts=.001}
+  if(p>=.72){const st=ss(.765,.81,p);tx=narrow?0:-1.6;ty=L((narrow?-.55:.35)+2.6,narrow?-.55:.35,st);ts=st>.01?.55:.001}
   if(p>=.86){tx=0;ty=L(ty,narrow?1.25:1.45,ss(.86,.95,p));ts=L(.6,.55,ss(.86,.95,p))}
   if(!isFinite(kx)||!isFinite(ky)||!isFinite(ks)){kx=tx;ky=ty;ks=ts}const dt=now-(loop._l||now);loop._l=now;const kf=dt>250?1:.08;kx=L(kx,tx,kf);ky=L(ky,ty+Math.sin(t*1.2)*.07,kf);ks=L(ks,ts,dt>250?1:.1);
   KEY.position.set(kx,ky,0);KEY.scale.setScalar(Math.max(.001,ks));
@@ -895,12 +896,12 @@ if(window.THREE){try{
   R.instanceMatrix.needsUpdate=true;R.instanceColor.needsUpdate=true;
   // podium
   const pr=ss(.72,.8,p)*(1-ss(.86,.9,p));pod.forEach((m,i)=>{const h=m.userData.h*pr+.001;m.scale.set(1,1,h/1.2);m.position.set(m.userData.x,-3.2+h/2,0);m.visible=false;});
-  // top row of the keyboard = the top 10: they rise, then each is pressed in turn and stays lit
-  {const vis=ss(.72,.755,p)*(1-ss(.86,.89,p));
-   topRow.forEach((el,i)=>{const r=narrow?Math.floor(i/5):0,c=narrow?i%5:i,n=narrow?5:10,pt=narrow?.66:.68;
-    const rise=ss(.72+i*.003,.75+i*.003,p),t0=.765+i*.0085,press=ss(t0,t0+.004,p)*(1-ss(t0+.006,t0+.011,p)),done=p>t0+.004;
-    const x=(c-(n-1)/2)*pt+(narrow?(r?.16:-.16):0),y=(narrow?-1.55-r*.72:-1.35)-(1-rise)*1.2-press*.09;
-    setCls(el,done?'lit':'off');put(el,x,y,0,narrow?.58:.6,100,0,vis>.02?vis:0)})}
+  // the audience: curved rows of keys like auditorium seats, all facing the A key on stage
+  {const vis=1-ss(.86,.89,p),cx=narrow?0:-1.6,top=narrow?-1.5:-.6,rows=narrow?[5,7,9]:[7,9,11];let k=0;
+   rows.forEach((n,r)=>{const w=(narrow?.36:.4)+r*.06,pitch=w*1.12,half=(n-1)/2*pitch,fill=ss(.72+r*.012,.75+r*.012,p),lit=ss(.79,.82,p)*(r===0?1:r===1?.6:.3);
+    for(let j=0;j<n;j++,k++){const el=seats[k],x=cx+(j-(n-1)/2)*pitch,u=half?((x-cx)/half):0,y=top-r*(narrow?.62:.7)+u*u*.38-(1-fill)*.8;
+     setCls(el,lit>.35?'dim':'seat');put(el,x,y,0,w,100,-u*13,fill*vis>.02?fill*vis:0)}});
+   for(;k<seats.length;k++)put(seats[k],0,0,0,0,100,0,0)}
   spot.intensity=pr*3;spot.target=KEY;
   pts.rotation.y=t*.02+p*.8;pts.position.y=p*3;
   cam.position.x=L(cam.position.x,mx*.7,.05);cam.position.y=L(cam.position.y,-my*.45,.05);cam.lookAt(0,0,0);
