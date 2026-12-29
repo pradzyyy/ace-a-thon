@@ -833,10 +833,10 @@ if(window.THREE){try{
  const pts=new T.Points(pg,new T.PointsMaterial({size:.2,map:new T.CanvasTexture(cvs),transparent:true,opacity:.45,depthWrite:false}));scene.add(pts);
  // ---- photographed keycaps: real keys placed where the scene's keys are ----
  const layer=document.querySelector('.keys'),mk=(src,cls,ch)=>{const d=document.createElement('div');d.className='kk '+cls;d.innerHTML=`<img src="${src}" alt="">${ch?`<b>${ch}</b>`:''}`;layer.appendChild(d);d.style.opacity=0;return d};
- const bigEl=mk('img/key-a.webp','big');
- teamKeys.forEach(g=>{g.visible=false;g.userData.el=mk('img/key-blank.webp','dim',g.userData.ch===' '?'':g.userData.ch)});
- const ringEl=[...Array(24)].map((_,i)=>mk('img/key-blank.webp','off',''));
- const podEl=['₹50K','₹75K','₹25K'].map(c=>mk('img/key-wide.webp','pod',c));
+ const bigEl=mk('img/key-a.webp?v=3','big');
+ teamKeys.forEach(g=>{g.visible=false;g.userData.el=mk('img/key-blank.webp?v=3','dim',g.userData.ch===' '?'':g.userData.ch)});
+ const ringEl=[...Array(24)].map((_,i)=>mk('img/key-blank.webp?v=3','off',''));
+ const podEl=['₹50K','₹75K','₹25K'].map(c=>mk('img/key-wide.webp?v=3','pod',c));
  KEY.visible=false;R.visible=false;
  const VP=new T.Vector3();
  function scr(x,y,z,w){VP.set(x,y,z).project(cam);const W=gl.clientWidth,H=gl.clientHeight,sx=(VP.x+1)/2*W,sy=(1-VP.y)/2*H;VP.set(x+w/2,y,z).project(cam);return [sx,sy,Math.abs((VP.x+1)/2*W-sx)*2]}
