@@ -41,9 +41,9 @@ html{scroll-padding-top:80px}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current=page]{color:#fff}.nav a[aria-current=page]::after{transform:none}
 .nav a:focus-visible{outline:2px solid var(--lil);outline-offset:-2px}
-@media(max-width:760px){.top .wrap{padding-block:8px}.nav{width:100%}}
+@media(max-width:760px){.top .wrap{padding-block:8px;gap:6px}.nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:0;overflow:visible}.nav a{min-height:36px;justify-content:center;padding:0 4px;font-size:13px}.nav a::after{left:22%;right:22%;bottom:4px}}
 .view:not(#v-home){padding-top:70px}
-@media(max-width:760px){.view:not(#v-home){padding-top:118px}.hin{padding-top:150px!important}}
+@media(max-width:760px){.view:not(#v-home){padding-top:140px}.hin{padding-top:170px!important}}
 </style>
 <header class="top" data-top>
 <div class="wrap">
@@ -131,7 +131,7 @@ html{scroll-padding-top:80px}
 .big1{font-size:clamp(44px,min(11vw,17vh),170px)}
 .big2{font-size:clamp(32px,min(7vw,11vh),108px)}
 .big3{font-size:clamp(24px,min(4.6vw,7.5vh),72px)}
-@media(max-width:700px){.ln{top:max(23%,172px)!important}}
+@media(max-width:700px){.ln{top:max(23%,186px)!important}}
 @media(max-height:500px){.ln{top:18%!important}.ln small{margin-top:8px}.intro{padding-top:14vh!important}.ruler{top:76px}}
 .intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:18vh!important;text-align:center;pointer-events:none;padding:0 16px}
 .intro .mk{font:italic 900 clamp(34px,min(9.6vw,15vh),150px)/1 Archivo,'Arial Black',sans-serif;font-stretch:125%;letter-spacing:-.01em;white-space:nowrap;margin:0;padding:0 .06em;background:linear-gradient(180deg,#fff 42%,#CDB8FF 76%,#9F7BFF);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(91,33,182,.55))}
@@ -148,7 +148,7 @@ html{scroll-padding-top:80px}
 .fin .cd div{background:rgba(14,9,25,.8);border:1px solid #3A2A63;border-radius:14px;padding:8px 10px;min-width:64px;text-align:center}
 .fin .cd b{display:block;font:700 22px 'Cormorant Garamond',Georgia,serif;font-variant-numeric:tabular-nums}
 .fin .cd span{font-size:12px;color:var(--mute)}
-@media(max-width:700px){.ruler{top:132px}.fin{padding-bottom:110px}.intro{padding-top:196px!important}}
+@media(max-width:700px){.ruler{top:138px}.fin{padding-bottom:110px}.intro{padding-top:204px!important}}
 </style>
 <section class="story" id="story" aria-label="The ACE-A-THON story">
 <div class="stage">
@@ -863,8 +863,8 @@ if(window.THREE){try{
   if(p<.09){const q=ss(.03,.09,p);tx=L(0,narrow?0:sd,q);ty=L((narrow?KCn:KC).y,narrow?-2.8:0,q);ts=L((narrow?.68:.95)*ent,narrow?.65:1,q)}
   if(narrow&&p>=.09&&p<.43){ty=-2.8;ts=.65}
   if(p>=.43&&p<.57){ts=.001}
-  if(p>=.57&&p<.72){ty=narrow?-1.4:-.2;ts=.95}
-  if(p>=.72){tx=0;ty=L(-.6,.95,ss(.72,.82,p));ts=.55}
+  if(p>=.57&&p<.72){ty=narrow?-2:-.2;ts=narrow?.8:.95}
+  if(p>=.72){tx=0;ty=narrow?L(-2.2,-1.35,ss(.72,.82,p)):L(-.6,.95,ss(.72,.82,p));ts=.55}
   if(p>=.86){tx=0;ty=L(ty,narrow?1.9:1.45,ss(.86,.95,p));ts=L(.6,.55,ss(.86,.95,p))}
   if(!isFinite(kx)||!isFinite(ky)||!isFinite(ks)){kx=tx;ky=ty;ks=ts}const dt=now-(loop._l||now);loop._l=now;const kf=dt>250?1:.08;kx=L(kx,tx,kf);ky=L(ky,ty+Math.sin(t*1.2)*.07,kf);ks=L(ks,ts,dt>250?1:.1);
   KEY.position.set(kx,ky,0);KEY.scale.setScalar(Math.max(.001,ks));
@@ -878,20 +878,20 @@ if(window.THREE){try{
   cap.position.z=-.06*ss(.96,.99,p);
   // teams: appear, losers slide back then fall, survivors line up into the message
   const tv=ss(.42,.455,p)*(1-ss(.555,.575,p)),back=ss(.46,.49,p),fall=ss(.485,.52,p),line=ss(.5,.535,p);
-  const cols=narrow?6:10,sp=narrow?.46:.6,kS=narrow?.85:1,ms=narrow?.5:.5;
-  teamKeys.forEach((g,i)=>{const u=g.userData,gx=(i%cols-(cols-1)/2)*sp,gy=-Math.floor(i/cols)*sp+(narrow?.85:.75);
+  const cols=narrow?6:10,sp=narrow?.37:.6,kS=narrow?.85:1,ms=narrow?.5:.5;
+  teamKeys.forEach((g,i)=>{const u=g.userData,gx=(i%cols-(cols-1)/2)*sp,gy=-Math.floor(i/cols)*sp+(narrow?.15:.75);
    let x=gx,y=gy,z=Math.sin(t+u.seed*6)*.08,rx=-.35,ry=Math.sin(t*.5+u.seed*6)*.15,s=tv*kS;
    if(u.m<0){z-=back*4.5;rx-=back*.4;y-=fall*(7+u.seed*3);rx-=fall*u.seed*2.5;u.cap.material=back>.05?lostMat:baseMat}
-   else{const[c,r]=(narrow?slotN:slotW)[u.m],tx2=c*ms,ty2=-r*ms*1.08-(narrow?.55:.25);z=Math.sin(t+u.seed*6)*.08*(1-line);x=L(gx,tx2,line);y=L(gy,ty2,line);z+=line*.25;ry*=1-line;rx=L(-.35,-.12,line);s=tv*L(kS,narrow?1.12:1.1,line);const on=line>.3;u.cap.material=on?keptMat:baseMat;const mp=u.lg.userData.d;if(u.lg.material.map!==mp){u.lg.material.map=mp;u.lg.material.needsUpdate=true}}
+   else{const[c,r]=(narrow?slotN:slotW)[u.m],tx2=c*ms,ty2=-r*ms*1.08-(narrow?1.05:.25);z=Math.sin(t+u.seed*6)*.08*(1-line);x=L(gx,tx2,line);y=L(gy,ty2,line);z+=line*.25;ry*=1-line;rx=L(-.35,-.12,line);s=tv*L(kS,narrow?1.12:1.1,line);const on=line>.3;u.cap.material=on?keptMat:baseMat;const mp=u.lg.userData.d;if(u.lg.material.map!==mp){u.lg.material.map=mp;u.lg.material.needsUpdate=true}}
    g.position.set(x,y,z);g.rotation.set(rx,ry,0);g.scale.setScalar(Math.max(.001,s));
    const lost=u.m<0&&back>.05;setCls(u.el,lost?'lost':(u.m>=0&&line>.3)?'':'dim');
    put(u.el,x,y,z,.42*s,100,lost?fall*(u.seed-.5)*160:ry*12,u.m<0?1-ss(.5,.53,p)*u.seed*0:1)});
   // ring
   const rv=ss(.57,.61,p)*(1-ss(.7,.74,p)),lit=Math.floor(ss(.6,.7,p)*24.99);
-  for(let i=0;i<24;i++){const a=Math.PI/2-i/24*Math.PI*2,r=narrow?2.05:2.55;dm.position.set(kx+Math.cos(a)*r,ky+Math.sin(a)*r,0);dm.rotation.set(0,0,a);dm.scale.setScalar(Math.max(.001,rv*(i<lit?1.1:.9)));dm.updateMatrix();R.setMatrixAt(i,dm.matrix);R.setColorAt(i,col.set(i<lit?0xb28cff:0x2a1f4a));setCls(ringEl[i],i<lit?'lit':'off');put(ringEl[i],kx+Math.cos(a)*r,ky+Math.sin(a)*r,0,(narrow?.3:.36)*rv*(i<lit?1.1:.9),100,0,rv>.02?1:0)}
+  for(let i=0;i<24;i++){const a=Math.PI/2-i/24*Math.PI*2,r=narrow?1.7:2.55;dm.position.set(kx+Math.cos(a)*r,ky+Math.sin(a)*r,0);dm.rotation.set(0,0,a);dm.scale.setScalar(Math.max(.001,rv*(i<lit?1.1:.9)));dm.updateMatrix();R.setMatrixAt(i,dm.matrix);R.setColorAt(i,col.set(i<lit?0xb28cff:0x2a1f4a));setCls(ringEl[i],i<lit?'lit':'off');put(ringEl[i],kx+Math.cos(a)*r,ky+Math.sin(a)*r,0,(narrow?.3:.36)*rv*(i<lit?1.1:.9),100,0,rv>.02?1:0)}
   R.instanceMatrix.needsUpdate=true;R.instanceColor.needsUpdate=true;
   // podium
-  const pr=ss(.72,.8,p)*(1-ss(.86,.9,p));pod.forEach((m,i)=>{const h=m.userData.h*pr+.001;m.scale.set(1,1,h/1.2);m.position.set(m.userData.x,-3.2+h/2,0);m.visible=false;put(podEl[i],(narrow?1.22:2.05)*(i-1),(narrow?-3.4:-3.25)+h*.85,0,(narrow?1.1:1.8)*(i===1?1.15:1),200,0,pr>.02?1:0,100)});
+  const pr=ss(.72,.8,p)*(1-ss(.86,.9,p));pod.forEach((m,i)=>{const h=m.userData.h*pr+.001;m.scale.set(1,1,h/1.2);m.position.set(m.userData.x,-3.2+h/2,0);m.visible=false;put(podEl[i],(narrow?1.22:2.05)*(i-1),(narrow?-3.8:-3.25)+h*(narrow?.62:.85),0,(narrow?1.1:1.8)*(i===1?1.15:1),200,0,pr>.02?1:0,100)});
   spot.intensity=pr*3;spot.target=KEY;
   pts.rotation.y=t*.02+p*.8;pts.position.y=p*3;
   cam.position.x=L(cam.position.x,mx*.7,.05);cam.position.y=L(cam.position.y,-my*.45,.05);cam.lookAt(0,0,0);
